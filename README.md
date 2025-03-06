@@ -1,5 +1,7 @@
 # Inventory Management System MERN CRUD App
-
+# MALAIKA NASEER
+# THIS IS FOR SCD_LAB
+# THIS IS LAB 6
 A simple MERN project that lets the user insert, update, delete & get products from the MongoDB.
 
 ## To Run App:
