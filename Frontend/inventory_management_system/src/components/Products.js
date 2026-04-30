@@ -78,7 +78,9 @@ export default function Products() {
     }
 
     const isLowStock = (product) => {
-        return (product.CurrentStock || 0) < (product.MinStock || 10);
+        const currentStock = product.CurrentStock ?? 0;
+        const minStock = product.MinStock ?? 10;
+        return currentStock <= minStock;
     }
 
     const filteredProducts = showLowStockOnly 
@@ -155,9 +157,9 @@ export default function Products() {
                                             <td className={lowStock ? 'fw-bold text-danger' : ''}>{element.ProductName}</td>
                                             <td>${element.ProductPrice}</td>
                                             <td className={lowStock ? 'fw-bold text-danger' : ''}>
-                                                {element.CurrentStock || 0}
+                                                {element.CurrentStock ?? 0}
                                             </td>
-                                            <td>{element.MinStock || 10}</td>
+                                            <td>{element.MinStock ?? 10}</td>
                                             <td>
                                                 {element.SupplierContact || (
                                                     <span className="text-muted fst-italic">Not set</span>

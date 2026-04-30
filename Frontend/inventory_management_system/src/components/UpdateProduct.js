@@ -56,8 +56,8 @@ export default function UpdateProduct() {
               setProductName(data.ProductName);
               setProductPrice(data.ProductPrice);
               setProductBarcode(data.ProductBarcode);
-              setCurrentStock(data.CurrentStock || 0);
-              setMinStock(data.MinStock || 10);
+              setCurrentStock(data.CurrentStock ?? 0);
+              setMinStock(data.MinStock ?? 10);
               setSupplierContact(data.SupplierContact || "");
             } else {
               console.log("Something went wrong. Please try again.");

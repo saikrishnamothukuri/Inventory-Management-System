@@ -18,9 +18,9 @@ router.post("/insertproduct", async (req, res) => {
                 ProductName, 
                 ProductPrice, 
                 ProductBarcode,
-                CurrentStock: CurrentStock || 0,
-                MinStock: MinStock || 10,
-                SupplierContact: SupplierContact || ""
+                CurrentStock: CurrentStock ?? 0,
+                MinStock: MinStock ?? 10,
+                SupplierContact: SupplierContact ?? ""
             })
 
             await addProduct.save();
