@@ -5,6 +5,9 @@ export default function InsertProduct() {
     const [productName, setProductName] = useState("");
     const [productPrice, setProductPrice] = useState();
     const [productBarcode, setProductBarcode] = useState();
+    const [currentStock, setCurrentStock] = useState(0);
+    const [minStock, setMinStock] = useState(10);
+    const [supplierContact, setSupplierContact] = useState("");
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
     const navigate = useNavigate("");
@@ -20,6 +23,18 @@ export default function InsertProduct() {
     const setBarcode = (e) => {
         const value = e.target.value.slice(0, 12);
         setProductBarcode(value);
+    };
+
+    const setStock = (e) => {
+        setCurrentStock(e.target.value);
+    };
+
+    const setMinStockLevel = (e) => {
+        setMinStock(e.target.value);
+    };
+
+    const setSupplier = (e) => {
+        setSupplierContact(e.target.value);
     };
 
     const addProduct = async (e) => {
@@ -39,7 +54,14 @@ export default function InsertProduct() {
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify({ "ProductName": productName, "ProductPrice": productPrice, "ProductBarcode": productBarcode })
+                body: JSON.stringify({ 
+                    "ProductName": productName, 
+                    "ProductPrice": productPrice, 
+                    "ProductBarcode": productBarcode,
+                    "CurrentStock": currentStock,
+                    "MinStock": minStock,
+                    "SupplierContact": supplierContact
+                })
             });
 
             await res.json();
@@ -77,9 +99,21 @@ export default function InsertProduct() {
                 <label htmlFor="product_price" className="form-label fw-bold">Product Price</label>
                 <input type="number" onChange={setPrice} value={productPrice} className="form-control fs-5" id="product_price" placeholder="Enter Product Price" required />
             </div>
-            <div className="mt-3 mb-5 col-lg-6 col-md-6 col-12 fs-4">
+            <div className="mt-3 col-lg-6 col-md-6 col-12 fs-4">
                 <label htmlFor="product_barcode" className="form-label fw-bold">Product Barcode</label>
                 <input type="number" onChange={setBarcode} value={productBarcode} maxLength={12} className="form-control fs-5" id="product_barcode" placeholder="Enter Product Barcode" required />
+            </div>
+            <div className="mt-3 col-lg-6 col-md-6 col-12 fs-4">
+                <label htmlFor="current_stock" className="form-label fw-bold">Current Stock</label>
+                <input type="number" onChange={setStock} value={currentStock} className="form-control fs-5" id="current_stock" placeholder="Enter Current Stock" required />
+            </div>
+            <div className="mt-3 col-lg-6 col-md-6 col-12 fs-4">
+                <label htmlFor="min_stock" className="form-label fw-bold">Min Stock Level</label>
+                <input type="number" onChange={setMinStockLevel} value={minStock} className="form-control fs-5" id="min_stock" placeholder="Enter Min Stock Level" required />
+            </div>
+            <div className="mt-3 mb-5 col-lg-6 col-md-6 col-12 fs-4">
+                <label htmlFor="supplier_contact" className="form-label fw-bold">Supplier Contact</label>
+                <input type="text" onChange={setSupplier} value={supplierContact} className="form-control fs-5" id="supplier_contact" placeholder="Enter Supplier Contact (Phone/Email)" />
             </div>
             <div className='d-flex justify-content-center col-lg-6 col-md-6'>
                 <NavLink to="/products" className='btn btn-primary me-5 fs-4'>Cancel</NavLink>
