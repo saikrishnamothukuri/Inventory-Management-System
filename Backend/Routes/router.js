@@ -4,7 +4,7 @@ const products = require('../Models/Products');
 
 //Inserting(Creating) Data:
 router.post("/insertproduct", async (req, res) => {
-    const { ProductName, ProductPrice, ProductBarcode } = req.body;
+    const { ProductName, ProductPrice, ProductBarcode, CurrentStock, MinStock, SupplierContact } = req.body;
 
     try {
         const pre = await products.findOne({ ProductBarcode: ProductBarcode })
@@ -14,7 +14,14 @@ router.post("/insertproduct", async (req, res) => {
             res.status(422).json("Product is already added.")
         }
         else {
-            const addProduct = new products({ ProductName, ProductPrice, ProductBarcode })
+            const addProduct = new products({ 
+                ProductName, 
+                ProductPrice, 
+                ProductBarcode,
+                CurrentStock: CurrentStock || 0,
+                MinStock: MinStock || 10,
+                SupplierContact: SupplierContact || ""
+            })
 
             await addProduct.save();
             res.status(201).json(addProduct)
@@ -54,10 +61,17 @@ router.get('/products/:id', async (req, res) => {
 
 //Editing(Updating) Data:
 router.put('/updateproduct/:id', async (req, res) => {
-    const { ProductName, ProductPrice, ProductBarcode } = req.body;
+    const { ProductName, ProductPrice, ProductBarcode, CurrentStock, MinStock, SupplierContact } = req.body;
 
     try {
-        const updateProducts = await products.findByIdAndUpdate(req.params.id, { ProductName, ProductPrice, ProductBarcode }, { new: true });
+        const updateProducts = await products.findByIdAndUpdate(req.params.id, { 
+            ProductName, 
+            ProductPrice, 
+            ProductBarcode,
+            CurrentStock,
+            MinStock,
+            SupplierContact
+        }, { new: true });
         console.log("Data Updated");
         res.status(201).json(updateProducts);
     }
@@ -73,6 +87,36 @@ router.delete('/deleteproduct/:id', async (req, res) => {
         const deleteProduct = await products.findByIdAndDelete(req.params.id);
         console.log("Data Deleted");
         res.status(201).json(deleteProduct);
+    }
+    catch (err) {
+        console.log(err);
+    }
+})
+
+//Mark as contacted supplier:
+router.put('/markcontacted/:id', async (req, res) => {
+    try {
+        const updateProduct = await products.findByIdAndUpdate(req.params.id, { 
+            ContactedSupplier: true,
+            ContactedAt: new Date()
+        }, { new: true });
+        console.log("Marked as contacted");
+        res.status(201).json(updateProduct);
+    }
+    catch (err) {
+        console.log(err);
+    }
+})
+
+//Mark as not contacted supplier:
+router.put('/marknotcontacted/:id', async (req, res) => {
+    try {
+        const updateProduct = await products.findByIdAndUpdate(req.params.id, { 
+            ContactedSupplier: false,
+            ContactedAt: null
+        }, { new: true });
+        console.log("Marked as not contacted");
+        res.status(201).json(updateProduct);
     }
     catch (err) {
         console.log(err);
