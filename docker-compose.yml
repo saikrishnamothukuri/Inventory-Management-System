@@ -1,0 +1,34 @@
+services:
+  mongodb:
+    image: mongo:7
+    volumes:
+      - mongo_data:/data/db
+    container_name: mongodb
+    networks:
+      - my-custom-network
+  backend:
+    image: bansalshivani/backend-app:latest
+    container_name: backend-app
+    ports:
+      - 3001:3001
+    depends_on:
+      - mongodb
+    environment:
+      - mongoURI=mongodb://mongodb:27017/IMS
+    networks:
+      - my-custom-network
+  frontend:
+    image: bansalshivani/frontend-app:latest
+    container_name: frontend-app
+    ports:
+      - 80:3000
+    depends_on:
+      - backend
+    networks:
+      - my-custom-network
+
+volumes:
+  mongo_data:
+networks:
+  my-custom-network:
+    driver: bridge
